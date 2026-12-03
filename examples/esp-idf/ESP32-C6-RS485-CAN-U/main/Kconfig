@@ -1,0 +1,11 @@
+menu "ESP32-C6-RS485-CAN-U example"
+
+    config BOARD_AP_SSID
+        string "Wi-Fi access point SSID (1-32 bytes)"
+        default "ESP32-C6-RS485-CAN-U"
+
+    config BOARD_AP_PASSWORD
+        string "WPA2 access point password (8-63 characters)"
+        default "12345678"
+
+endmenu
