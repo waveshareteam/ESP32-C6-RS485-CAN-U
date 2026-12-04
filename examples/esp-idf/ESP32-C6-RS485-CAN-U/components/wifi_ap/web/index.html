@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Device Console</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">W</span>
+      <span><strong>Device Console</strong><small>Waveshare</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a class="nav-link" href="/" id="nav-overview" aria-current="page"><span class="icon icon-grid" aria-hidden="true"></span>Overview</a>
+      <a class="nav-link" href="/WiFi_Test" id="nav-wifi"><span class="icon icon-wifi" aria-hidden="true"></span>Wi-Fi Diagnostics</a>
+    </nav>
+    <div class="sidebar-device" id="sidebar-device" hidden>
+      <span class="sidebar-indicator" aria-hidden="true"></span>
+      <span><strong id="device-label">—</strong><small id="sidebar-address">—</small></span>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div class="breadcrumb">My Devices <span aria-hidden="true">/</span> <b id="page-location">Overview</b></div>
+      <span class="state state-idle" id="connection-state" role="status">Connecting</span>
+    </header>
+    <section class="page-head">
+      <div><h1 id="page-title">Device Console</h1><p id="page-description">Access point and device status</p></div>
+      <button class="button button-secondary" id="refresh-status" type="button"><span aria-hidden="true">↻</span> Refresh Status</button>
+    </section>
+
+    <section class="metric-grid" aria-label="Device status" id="overview-metrics">
+      <article class="metric"><span class="metric-icon metric-indigo"><span class="icon icon-wifi" aria-hidden="true"></span></span>
+        <div><h2>Network Mode</h2><p id="network-mode">—</p></div>
+      </article>
+      <article class="metric"><span class="metric-icon metric-teal"><span class="icon icon-clients" aria-hidden="true"></span></span>
+        <div><h2>Connected Clients</h2><p id="overview-clients">—</p></div>
+      </article>
+      <article class="metric"><span class="metric-icon metric-amber"><span class="icon icon-clock" aria-hidden="true"></span></span>
+        <div><h2>Uptime</h2><p id="uptime">—</p></div>
+      </article>
+    </section>
+
+    <div class="panels" id="panels">
+      <section class="card ap-card" aria-labelledby="ap-title">
+        <header class="card-head"><h2 id="ap-title">Wi-Fi Access Point</h2><span class="badge">AP Mode</span></header>
+        <dl class="field-grid">
+          <div class="field-wide"><dt>SSID</dt><dd id="ssid">—</dd></div>
+          <div><dt>AP IP Address</dt><dd id="ip">—</dd></div>
+          <div><dt>Band / Channel</dt><dd id="channel">—</dd></div>
+        </dl>
+        <div class="card-footer" id="ap-footer"><a class="button button-secondary" href="/WiFi_Test">Wi-Fi Diagnostics <span aria-hidden="true">↗</span></a></div>
+        <section class="client-details" id="clients-panel" aria-labelledby="clients-title" hidden>
+          <div class="clients-head"><h3 id="clients-title">Connected Clients</h3><span class="badge badge-neutral" id="client-count">—</span></div>
+          <ul class="clients-list" id="clients" aria-label="Client addresses and signal strength"><li class="empty">Reading clients…</li></ul>
+        </section>
+      </section>
+
+      <section class="card rtc-card" id="clock" aria-labelledby="rtc-title">
+        <header class="card-head"><h2 id="rtc-title">Onboard RTC</h2><span class="badge badge-neutral">UTC+08:00</span></header>
+        <p class="clock-value" id="rtc-time">--:--:--</p>
+        <p class="clock-date" id="rtc-date">—</p>
+        <p class="rtc-status" id="rtc-state">Reading RTC…</p>
+        <div class="card-footer">
+          <button class="button button-secondary" id="sync-time" type="button" disabled><span aria-hidden="true">↻</span> Sync Clock</button>
+          <p class="feedback" id="sync-result" role="status" hidden></p>
+        </div>
+      </section>
+
+      <section class="card scan-card" id="scan-panel" aria-labelledby="scan-title" hidden>
+        <header class="card-head scan-heading">
+          <h2 id="scan-title">Nearby Networks</h2>
+          <button class="button button-secondary" id="wifi-scan" type="button" disabled><span aria-hidden="true">↻</span> Scan Wi-Fi</button>
+        </header>
+        <p class="feedback" id="scan-message" role="status">Scan for nearby 2.4 GHz networks.</p>
+        <ul class="wifi-networks" id="wifi-networks" aria-label="Nearby networks and signal strength"><li class="test-empty">No scan run yet</li></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

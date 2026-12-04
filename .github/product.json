@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/waveshareteam/esp32-repo-template/v1/schema/product.schema.json",
+  "product": "ESP32-C6-RS485-CAN-U",
+  "product_url": "https://github.com/waveshareteam/ESP32-C6-RS485-CAN-U",
+  "tier": 0,
+  "target": "esp32c6",
+  "esp_idf": {
+    "versions": ["v6.1"]
+  },
+  "arduino": {
+    "core": "4.0.0",
+    "fqbn": "esp32:esp32:esp32c6:CDCOnBoot=cdc,FlashMode=dio,FlashFreq=40,FlashSize=4M"
+  }
+}
